@@ -5,9 +5,9 @@
 <title>Gutschein für Dienstleistungen</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Von Justus für Ulrike und Peter. Hilfe in Haus und Garten, das ganze Jahr.">
+<meta name="description" content="Von Justus für Oma und Opa. Hilfe in Haus und Garten, das ganze Jahr.">
 <meta property="og:title" content="Gutschein für Dienstleistungen">
-<meta property="og:description" content="Von Justus für Ulrike und Peter. Hilfe in Haus und Garten, das ganze Jahr.">
+<meta property="og:description" content="Von Justus für Oma und Opa. Hilfe in Haus und Garten, das ganze Jahr.">
 <meta name="theme-color" content="#24497a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 14h24v15H4z' fill='%23c8323c'/%3E%3Cpath d='M2 9h28v7H2zM13 9h6v20h-6z' fill='%23f3c34b'/%3E%3Cpath d='M16 9C10 9 7 2 11 2s5 7 5 7 1-7 5-7 1 7-5 7z' fill='%23f3c34b'/%3E%3C/svg%3E">
 <style>
@@ -122,7 +122,7 @@ footer strong{display:block;font:400 clamp(24px,3.4vw,34px)/1.2 Young,Georgia,se
  <div class="fall" id="fall" aria-hidden="true"></div>
  <div class="ticket">
   <h1>Gutschein für Dienst&shy;leistungen</h1>
-  <p class="who">Von Justus für Ulrike und Peter</p>
+  <p class="who">Von Justus für Oma und Opa</p>
   <p>Ich stehe euch das ganze Jahr zur Verfügung.</p>
  </div>
  <div class="scene">
@@ -300,7 +300,7 @@ const toys={
   run('#drops',[{opacity:0,transform:'translateY(-14px)'},{opacity:1},{opacity:0,transform:'translateY(14px)'}],{duration:450,iterations:3,delay:450});
   setTimeout(()=>g.classList.add('grown'),900);back(g,'grown',10000)},
  table(){const on=$('#t-table').classList.toggle('laid');if(on)add('tisch','Der Tisch ist gedeckt! Tischdecken auflegen steht jetzt auf eurer Liste.');else say('Die Tischdecke ist wieder im Schrank.')},
- house(){const on=$('#t-house').classList.toggle('open');say(on?'Hallo Ulrike, hallo Peter! Ich bin schon da.':'Bis bald!');
+ house(){const on=$('#t-house').classList.toggle('open');say(on?'Hallo Oma, hallo Opa! Ich bin schon da.':'Bis bald!');
   if(on)run('#arm',[{transform:'rotate(-25deg)'},{transform:'rotate(20deg)'},{transform:'rotate(-25deg)'}],{duration:500,iterations:7})}
 };
 for(const k in toys){const g=$('#t-'+k);g.addEventListener('click',toys[k]);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toys[k]()}})}
@@ -346,7 +346,7 @@ function timeError(){const a=$('#von').value,b=$('#bis').value;
 const chosen=()=>ALL.filter(j=>$('#j-'+j[0]).checked);
 function text(){const js=chosen(),n=+$('[name=team]:checked').value,a=$('#von').value,b=$('#bis').value,t=$('#note').value.trim();
  const when=any?'Egal wann':a&&b?(a===b?nice(a):nice(a)+' bis '+nice(b)):'(noch auswählen)';
- return `Hallo Justus!\nWir möchten unseren Gutschein einlösen.\n\nDas wünschen wir uns:\n${js.length?js.map(j=>'• '+j[1]).join('\n'):t?'• Siehe Nachricht':'(noch auswählen)'}\n\nHelfer: ${n===1?'Nur Justus':n}\nZeitraum: ${when}${t?'\n\nNachricht: '+t:''}\n\nLiebe Grüße\nUlrike und Peter`}
+ return `Hallo Justus!\nWir möchten unseren Gutschein einlösen.\n\nDas wünschen wir uns:\n${js.length?js.map(j=>'• '+j[1]).join('\n'):t?'• Siehe Nachricht':'(noch auswählen)'}\n\nHelfer: ${n===1?'Nur Justus':n}\nZeitraum: ${when}${t?'\n\nNachricht: '+t:''}\n\nLiebe Grüße\nOma und Opa`}
 let tried=false;
 function check(){const j=chosen().length||$('#note').value.trim()?'':'Bitte wählt mindestens eine Arbeit aus.',t=timeError();
  if(tried||(t&&$('#von').value&&$('#bis').value))$('#e-time').textContent=t;else $('#e-time').textContent='';
