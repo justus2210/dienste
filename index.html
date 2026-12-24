@@ -48,8 +48,10 @@ header{position:relative;overflow:hidden;background:linear-gradient(var(--sky1),
 [data-s=winter] .only-winter,[data-s=spring] .only-spring,[data-s=summer] .only-summer,[data-s=autumn] .only-autumn{display:inline}
 :root{--crown:inline;--snow:none;--apple:none}[data-s=winter]{--crown:none;--snow:inline}[data-s=summer]{--apple:inline}
 .v-crown{display:var(--crown)}.v-snow{display:var(--snow)}.v-apple{display:var(--apple)}
+[data-in]{display:none}[data-s=winter] [data-in~=winter],[data-s=spring] [data-in~=spring],[data-s=summer] [data-in~=summer],[data-s=autumn] [data-in~=autumn]{display:inline}
+.job[hidden],.chip[hidden]{display:none}
 #flora{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.3,1.6,.5,1)}
-[data-s=winter] #flora{transform:scale(1,.12)}#flora.grown,[data-s=winter] #flora.grown{transform:scale(1.12,1.55)}
+[data-s=spring] #flora{transform:scale(0)}#flora.grown{transform:scale(1.12,1.55)}[data-s=spring] #flora.grown{transform:none}
 #cloth{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
 #cake{opacity:0;transform:translateY(-40px);transition:.5s .45s}
 .laid #cloth{transform:none}.laid #cake{opacity:1;transform:none}
@@ -57,8 +59,13 @@ header{position:relative;overflow:hidden;background:linear-gradient(var(--sky1),
 .open #door{transform:scaleX(.16)}
 #plank{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(17deg);transition:transform .25s}
 .fixed #plank{transform:none}
-#twigs{transition:transform .7s ease-in,opacity .7s}.cut #twigs{transform:translateY(60px);opacity:0}
-#hammer,#drops{opacity:0}
+#twigs{transition:transform .7s ease-in,opacity .7s}#twigs.cut{transform:translateY(60px);opacity:0}
+#hammer,#drops,#seed{opacity:0}
+.band0{transition:opacity .35s}.band0.gone{opacity:0}
+#litter path{transition:transform .9s ease-in-out}
+.bulb{fill:#93a3b1;transition:fill .3s}.lit .bulb{fill:var(--c)}.halo{opacity:0;transition:opacity .5s}.lit .halo{opacity:.35}
+#bird{opacity:0}#bird.here{opacity:1}
+#hat,#shovel,#rake,#trowel{transform-box:fill-box;transform-origin:50% 100%}
 #grass path{transform-box:fill-box;transform-origin:50% 100%;transition:transform .15s}#grass .short{transform:scaleY(.25)}#grass.grow path{transition-duration:1.6s}
 #mower{transform-box:fill-box;transform-origin:62.5% 50%}#clip{opacity:0}
 .fall{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
@@ -161,19 +168,24 @@ footer strong{display:block;font:400 clamp(24px,3.4vw,34px)/1.2 Young,Georgia,se
   <path d="M-900 470Q-200 430 200 500T900 590T2100 480V520Q1300 560 900 625H600Q300 520-100 520T-900 540Z" fill="var(--shade)" opacity=".55"/>
 
   <g id="fence"></g>
-  <g class="tool" id="t-fix" tabindex="0" role="button" aria-label="Werkzeugkasten: Zaun reparieren">
+  <g data-in="autumn winter"><use href="#pick" x="826" y="412"/></g>
+  <g class="tool" data-in="spring summer" id="t-fix" tabindex="0" role="button" aria-label="Werkzeugkasten: Zaun reparieren">
    <rect class="hit" x="800" y="332" width="106" height="128" rx="12" fill="#0000"/>
    <g id="plank"><use href="#pick" x="826" y="412"/></g>
    <g class="art"><ellipse cx="866" cy="451" rx="42" ry="6" opacity=".18"/><path d="M846 420V408H886V420" fill="none" stroke="#43525a" stroke-width="6"/><path d="M852 424L846 396M876 424L888 398" stroke="#b9c4ca" stroke-width="6" stroke-linecap="round"/><rect x="828" y="418" width="76" height="32" rx="4" fill="#d3322f"/><path d="M828 438H904V446Q904 450 900 450H832Q828 450 828 446Z" fill="#a52125"/><rect x="858" y="424" width="16" height="10" rx="2" fill="#f4d06a"/></g>
    <g id="hammer" class="box"><path d="M860 392L890 362" stroke="#b07a42" stroke-width="8" stroke-linecap="round"/><path d="M846 384L866 404L858 412L838 392Z" fill="#59676e"/></g>
   </g>
 
-  <g class="tool" id="t-hedge" tabindex="0" role="button" aria-label="Heckenschere: Büsche schneiden">
-   <rect class="hit" x="628" y="312" width="160" height="136" rx="12" fill="#0000"/>
-   <g id="twigs" fill="none" stroke="var(--hedge)" stroke-width="7" stroke-linecap="round"><path d="M650 345L642 322M670 340L676 314M694 342L688 318M716 340L726 312M742 342L738 320M762 345L774 322M646 325L638 330M676 324L686 320M724 322L714 316M740 330L750 324"/></g>
+   <g data-in="summer autumn"><g id="twigs" fill="none" stroke="var(--hedge)" stroke-width="7" stroke-linecap="round"><path d="M650 345L642 322M670 340L676 314M694 342L688 318M716 340L726 312M742 342L738 320M762 345L774 322M646 325L638 330M676 324L686 320M724 322L714 316M740 330L750 324"/></g></g>
    <path d="M632 408V352Q632 336 648 336H766Q782 336 782 352V408Z" fill="var(--hedge)"/><path d="M632 408V392Q720 400 762 336H766Q782 336 782 352V408Z" fill="var(--hedge2)"/>
    <path class="only-winter" d="M630 352Q630 330 650 332H764Q784 330 784 352Q770 344 758 350Q744 342 728 350Q712 342 694 351Q676 342 660 350Q644 343 630 352Z" fill="#fff"/>
+  <g class="tool" data-in="summer autumn" id="t-hedge" tabindex="0" role="button" aria-label="Heckenschere: Hecke schneiden">
+   <rect class="hit" x="628" y="312" width="160" height="136" rx="12" fill="#0000"/>
    <g class="art"><g id="shears" class="box" style="transform-origin:50% 50%"><g id="sa" class="box" style="transform-origin:50% 60%"><path d="M664 436L684 392L690 370L694 394L676 438Z" fill="#aab8bf"/><path d="M670 416L656 446" stroke="#e9702a" stroke-width="10" stroke-linecap="round"/></g><g id="sb" class="box" style="transform-origin:50% 60%"><path d="M704 436L684 394L680 370L674 394L692 438Z" fill="#ccd7dc"/><path d="M698 416L712 446" stroke="#e9702a" stroke-width="10" stroke-linecap="round"/></g><circle cx="684" cy="410" r="5" fill="#43525a"/></g></g>
+  </g>
+  <g class="tool" data-in="winter" id="t-lights" tabindex="0" role="button" aria-label="Lichterkette an der Hecke einschalten">
+   <rect class="hit" x="628" y="318" width="160" height="136" rx="12" fill="#0000"/><g id="bulbs"></g>
+   <g class="art"><ellipse cx="684" cy="449" rx="34" ry="5" opacity=".16"/><path d="M656 418H712V448H656Z" fill="#c99655"/><path d="M694 418H712V448H694Z" fill="#a8743f"/><path d="M656 418L646 408H674L684 418ZM712 418L722 408H694L684 418Z" fill="#dcae70"/><path d="M664 418Q672 404 684 414T706 416" fill="none" stroke="#2b4a3c" stroke-width="3"/><circle cx="670" cy="411" r="5" fill="#ffd34d"/><circle cx="685" cy="412" r="5" fill="#e8443f"/><circle cx="699" cy="412" r="5" fill="#54b7e8"/></g>
   </g>
 
   <g class="tool" id="t-house" tabindex="0" role="button" aria-label="Haustür öffnen">
@@ -192,17 +204,28 @@ footer strong{display:block;font:400 clamp(24px,3.4vw,34px)/1.2 Young,Georgia,se
    <path d="M440 324H504V332H440ZM436 416H508V424H436Z" fill="#8f8375"/>
    <g class="only-winter" id="lights"></g>
   </g>
+  <g class="tool" data-in="autumn" id="t-apple" tabindex="0" role="button" aria-label="Apfelkorb: Äpfel pflücken">
+   <rect class="hit" x="806" y="380" width="100" height="82" rx="12" fill="#0000"/>
+   <g class="art"><ellipse cx="860" cy="453" rx="42" ry="6" opacity=".18"/><path d="M828 424Q830 384 860 384T892 424" fill="none" stroke="#8a5a30" stroke-width="6"/><g id="inside" fill="#d9322b"><circle cx="842" cy="420" r="8"/><circle cx="858" cy="417" r="8"/><circle cx="874" cy="420" r="8"/></g><path d="M820 422H900L890 454H830Z" fill="#c08a4c"/><path d="M880 422H900L890 454H876Z" fill="#9a6a36"/><path d="M824 432H897M827 443H893" stroke="#8a5a30" stroke-width="3"/></g>
+   <g fill="#d9322b" id="apples"><circle class="ap" cx="850" cy="262" r="7"/><circle class="ap" cx="872" cy="240" r="7"/><circle class="ap" cx="888" cy="272" r="7"/><circle cx="918" cy="232" r="7"/><circle cx="940" cy="262" r="7"/><circle cx="908" cy="282" r="7"/></g>
+  </g>
   <path d="M446 424H498Q500 480 560 520T640 625H520Q470 560 460 510T446 424Z" fill="#cbbca4"/><path d="M498 424Q500 480 560 520T640 625H612Q580 550 530 516T484 424Z" fill="#b3a288"/>
 
-  <g class="tool" id="t-water" tabindex="0" role="button" aria-label="Gießkanne: Blumen gießen">
-   <rect class="hit" x="506" y="376" width="118" height="112" rx="12" fill="#0000"/>
+  <g data-in="winter" id="cover"></g>
    <path d="M512 430Q512 414 530 414H594Q612 414 612 430Z" fill="#6d4a33"/><path class="only-winter" d="M510 428Q512 410 530 411H594Q612 410 614 428Q600 422 588 427Q570 420 552 427Q530 420 510 428Z" fill="#fff"/>
-   <g id="flora"></g>
+   <g data-in="spring summer autumn"><g id="flora"></g></g>
+  <g class="tool" data-in="summer" id="t-water" tabindex="0" role="button" aria-label="Gießkanne: Blumen gießen">
+   <rect class="hit" x="506" y="376" width="118" height="112" rx="12" fill="#0000"/>
    <g class="art"><ellipse cx="588" cy="480" rx="36" ry="5" opacity=".18"/><g id="can" class="box" style="transform-origin:80% 80%"><path d="M574 446H610L614 480H570Z" fill="#3d9fc4"/><path d="M598 446H610L614 480H600Z" fill="#2a7fa3"/><path d="M574 470L548 444" stroke="#3d9fc4" stroke-width="8"/><path d="M538 446L554 434L557 440L543 452Z" fill="#2a7fa3"/><path d="M606 450Q632 446 616 474M578 446Q592 428 606 446" fill="none" stroke="#2a7fa3" stroke-width="6"/></g></g>
    <g id="drops" fill="#4db4e6"><circle cx="540" cy="420" r="4"/><circle cx="552" cy="426" r="4"/><circle cx="530" cy="428" r="4"/><circle cx="545" cy="436" r="4"/></g>
   </g>
+  <g class="tool" data-in="spring" id="t-plant" tabindex="0" role="button" aria-label="Pflanzschaufel: Blumen pflanzen">
+   <rect class="hit" x="506" y="376" width="118" height="116" rx="12" fill="#0000"/>
+   <g class="art"><ellipse cx="584" cy="484" rx="34" ry="5" opacity=".18"/><g color="#ea4f8b"><use href="#bloom" x="592" y="458"/></g><g color="#ffd34d"><use href="#bloom" x="606" y="460"/></g><path d="M578 456H620L614 484H584Z" fill="#c8683a"/><path d="M604 456H620L614 484H602Z" fill="#a34f28"/><path d="M575 452H623V461H575Z" fill="#d97a49"/>
+   <g id="trowel"><path d="M558 440V456" stroke="#d3322f" stroke-width="9" stroke-linecap="round"/><path d="M558 458V466" stroke="#8a9aa2" stroke-width="5"/><path d="M548 464H568Q568 478 558 486Q548 478 548 464Z" fill="#aab8bf"/></g></g>
+  </g>
 
-  <g class="tool" id="t-table" tabindex="0" role="button" aria-label="Gartentisch: Tischdecke auflegen">
+  <g class="tool" data-in="spring summer autumn" id="t-table" tabindex="0" role="button" aria-label="Gartentisch: Tischdecke auflegen">
    <rect class="hit" x="672" y="452" width="176" height="104" rx="12" fill="#0000"/>
    <ellipse cx="760" cy="546" rx="84" ry="8" opacity=".16"/>
    <path d="M700 490L692 546M820 490L828 546" stroke="#7a5232" stroke-width="9" stroke-linecap="round"/><path d="M682 480H838V492H682Z" fill="#a8743f"/><path d="M682 488H838V494H682Z" fill="#7a5232"/>
@@ -211,14 +234,28 @@ footer strong{display:block;font:400 clamp(24px,3.4vw,34px)/1.2 Young,Georgia,se
   </g>
 
   <path d="M-900 640V600Q0 622 420 604T1100 606T2100 600V640Z" fill="var(--ground)"/>
-  <g id="grass" fill="none" stroke-width="4" stroke-linecap="round"></g>
-  <g class="tool" id="t-mow" tabindex="0" role="button" aria-label="Rasenmäher: Rasen mähen">
+  <g data-in="spring summer" id="grass" fill="none" stroke-width="4" stroke-linecap="round"></g>
+  <g class="only-autumn" id="litter"></g>
+  <g class="tool" data-in="winter" id="t-snow" tabindex="0" role="button" aria-label="Schneeschaufel: Weg freischaufeln">
+   <rect class="hit" x="322" y="486" width="100" height="122" rx="12" fill="#0000"/>
+   <g class="art"><ellipse cx="374" cy="602" rx="36" ry="5" opacity=".14"/><g id="shovel"><path d="M372 566V500" stroke="#b07a42" stroke-width="8" stroke-linecap="round"/><path d="M358 498H386" stroke="#43525a" stroke-width="8" stroke-linecap="round"/><path d="M344 562H400V590Q372 608 344 590Z" fill="#2f7fb5"/><path d="M380 562H400V590Q391 597 380 599Z" fill="#23658f"/><path id="load" d="M346 566Q352 548 364 554Q374 540 384 553Q396 550 398 566Z" fill="#fff" opacity="0"/></g></g>
+  </g>
+  <g class="tool" data-in="autumn" id="t-rake" tabindex="0" role="button" aria-label="Rechen: Laub harken">
+   <rect class="hit" x="318" y="484" width="108" height="124" rx="12" fill="#0000"/>
+   <g class="art"><ellipse cx="372" cy="602" rx="38" ry="5" opacity=".16"/><g id="rake" fill="none" stroke-linecap="round"><path d="M372 566V494" stroke="#b07a42" stroke-width="8"/><path d="M372 564L338 598M372 564L352 601M372 564L365 602M372 564L379 602M372 564L392 601M372 564L406 598" stroke="#d3582f" stroke-width="5"/><path d="M351 584Q372 578 393 584" stroke="#a93a17" stroke-width="5"/></g></g>
+  </g>
+  <g class="tool" data-in="spring summer" id="t-mow" tabindex="0" role="button" aria-label="Rasenmäher: Rasen mähen">
    <g id="mower"><g id="clip" stroke="var(--tuft)" stroke-width="4" stroke-linecap="round"><path d="M330 574l-8-6M322 586l-10-2M334 562l-4-9M312 572l-7-7"/></g><rect class="hit" x="300" y="498" width="128" height="110" rx="12" fill="#0000"/>
    <g class="art"><ellipse cx="376" cy="601" rx="52" ry="6" opacity=".18"/><path d="M346 572L314 512H304" fill="none" stroke="#43525a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M338 586V570Q340 558 356 558H404Q420 560 422 586Z" fill="#e0432f"/><path d="M338 586V578H421L422 586Z" fill="#ab2b20"/><path d="M364 558V544H396V558Z" fill="#39474e"/><path d="M370 544V538H388V544Z" fill="#8b9aa1"/><g fill="#2b363b"><circle cx="352" cy="588" r="13"/><circle cx="408" cy="588" r="13"/></g><g fill="#f4d06a"><circle cx="352" cy="588" r="5"/><circle cx="408" cy="588" r="5"/></g></g></g>
   </g>
-  <g class="only-winter"><ellipse cx="1010" cy="556" rx="50" ry="8" opacity=".12"/><circle cx="1010" cy="520" r="38" fill="#fff"/><path d="M1034 490A38 38 0 0 1 996 555Q1040 545 1034 490Z" fill="#d6e3ef"/><circle cx="1010" cy="464" r="27" fill="#fff"/><path d="M1010 466L984 472L1010 474Z" fill="#ee7d2b"/><circle cx="1000" cy="458" r="3.5"/><circle cx="1018" cy="458" r="3.5"/><path d="M986 482Q1010 494 1034 482V491Q1010 503 986 491Z" fill="#d3322f"/><path d="M984 444H1036V438H1026V414H994V438H984Z" fill="#2b363b"/></g>
+  <g class="tool" data-in="winter" id="t-bird" tabindex="0" role="button" aria-label="Vogelhäuschen: Vögel füttern">
+   <rect class="hit" x="690" y="452" width="94" height="110" rx="12" fill="#0000"/><ellipse cx="737" cy="556" rx="26" ry="5" opacity=".14"/>
+   <g class="art"><path d="M731 512H743V556H731Z" fill="#7a5232"/><path d="M700 506H774V515H700Z" fill="#a8743f"/><path d="M710 478H717V506H710ZM757 478H764V506H757Z" fill="#8a5a30"/><path d="M692 482L737 454L782 482Z" fill="#b9432f"/><path d="M690 482Q700 470 712 466L737 450L762 466Q776 472 784 482Q768 476 758 479Q746 472 734 478Q720 471 710 479Q700 476 690 482Z" fill="#fff"/><path id="seed" d="M716 506Q736 492 758 506Z" fill="#d9a441"/></g>
+   <g id="bird"><path d="M724 494Q724 478 740 478Q754 478 754 492L768 488L756 502Q748 508 738 507Q726 506 724 494Z" fill="#7a5a44"/><path d="M724 492Q724 484 731 482Q742 490 738 507Q726 506 724 494Z" fill="#e2602a"/><path d="M725 487L715 490L725 493Z" fill="#43332a"/><circle cx="733" cy="486" r="2.2" fill="#221"/></g>
+  </g>
+  <g class="tool" data-in="winter" id="t-man" tabindex="0" role="button" aria-label="Schneemann begrüßen"><g transform="translate(-152 0)">
+   <rect class="hit" x="962" y="408" width="98" height="158" rx="12" fill="#0000"/><ellipse cx="1010" cy="556" rx="50" ry="8" opacity=".12"/><circle cx="1010" cy="520" r="38" fill="#fff"/><path d="M1034 490A38 38 0 0 1 996 555Q1040 545 1034 490Z" fill="#d6e3ef"/><circle cx="1010" cy="464" r="27" fill="#fff"/><path d="M1010 466L984 472L1010 474Z" fill="#ee7d2b"/><circle cx="1000" cy="458" r="3.5"/><circle cx="1018" cy="458" r="3.5"/><path d="M986 482Q1010 494 1034 482V491Q1010 503 986 491Z" fill="#d3322f"/><g id="hat"><path d="M984 444H1036V438H1026V414H994V438H984Z" fill="#2b363b"/></g></g></g>
   <g id="fly" class="only-summer"><g transform="translate(560 440)"><path d="M0 0C-16-20-28-4 0 4C28-4 16-20 0 0Z" fill="#f07a2a"/><path d="M0-6V8" stroke="#332" stroke-width="3"/></g><g transform="translate(300 390)"><path d="M0 0C-16-20-28-4 0 4C28-4 16-20 0 0Z" fill="#fff"/><path d="M0-6V8" stroke="#332" stroke-width="3"/></g></g>
-  <g class="only-autumn" id="litter"></g>
   <g class="only-spring" id="tulips"></g>
  </svg></div>
 </header>
@@ -231,9 +268,9 @@ footer strong{display:block;font:400 clamp(24px,3.4vw,34px)/1.2 Young,Georgia,se
 
 <form id="form" novalidate autocomplete="off">
  <fieldset id="f-jobs"><legend><h2>Was soll ich für euch tun?</h2></legend>
-  <p class="lead">Ihr könnt so viel auswählen, wie ihr möchtet.</p>
-  <h3>Im Garten</h3><div class="grid" id="garten"></div>
-  <h3>Im Haus</h3><div class="grid" id="haus"></div>
+  <p class="lead">Hier steht alles, was zur Jahreszeit passt. Ihr könnt so viel auswählen, wie ihr möchtet.</p>
+  <h3 id="h-g">Draußen</h3><div class="grid" id="garten"></div>
+  <h3 id="h-h">Drinnen</h3><div class="grid" id="haus"></div>
   <p class="err" id="e-jobs" role="alert"></p>
  </fieldset>
  <fieldset><legend><h2>Wie viele Helfer braucht ihr?</h2></legend>
@@ -264,10 +301,10 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const S={winter:['Winter','#24497a'],spring:['Frühling','#8fd6f5'],summer:['Sommer','#43b3ee'],autumn:['Herbst','#f0b469']};
 const seasonOf=d=>{const n=(d.getMonth()+1)*100+d.getDate();return n>=320&&n<621?'spring':n>=621&&n<922?'summer':n>=922&&n<1221?'autumn':'winter'};
 $('#seasons').innerHTML=Object.keys(S).map(k=>`<button type="button" class="chip" data-k="${k}">${S[k][0]}</button>`).join('');
-let picked=false;
-function show(k){$('#bye').textContent=k==='winter'?'Frohe Weihnachten, euer\u00a0Justus':'Bis bald, euer Justus';root.dataset.s=k;$('meta[name=theme-color]').content=S[k][1];for(const b of $('#seasons').children)b.setAttribute('aria-pressed',b.dataset.k===k)}
-$('#seasons').onclick=e=>{const k=e.target.dataset.k;if(k){picked=true;show(k);sound.chime()}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!picked)show(seasonOf(new Date()))});
+let picked=false,now='winter',fit=()=>{};
+function show(k){now=k;$('#bye').textContent=k==='winter'?'Frohe Weihnachten, euer\u00a0Justus':'Bis bald, euer Justus';root.dataset.s=k;$('meta[name=theme-color]').content=S[k][1];for(const b of $('#seasons').children)b.setAttribute('aria-pressed',b.dataset.k===k);fit()}
+$('#seasons').onclick=e=>{const k=e.target.dataset.k;if(k){picked=true;show(k);sound.chime();hint()}};
+document.addEventListener('visibilitychange',()=>{const k=seasonOf(new Date());if(!document.hidden&&!picked&&k!==now){show(k);hint()}});
 show(seasonOf(new Date()));
 
 /* ---------- Bild ---------- */
@@ -279,11 +316,12 @@ $('#win').innerHTML=win(366,304)+win(524,304)+`<circle cx="472" cy="216" r="19" 
 $('#lights').innerHTML=`<path d="M322 260Q370 280 420 262T520 262T618 260" fill="none" stroke="#2b4a3c" stroke-width="2"/>`+Array.from({length:15},(_,i)=>`<circle cx="${330+i*20}" cy="${268+(i%3)*2}" r="5" fill="${['#ffd34d','#e8443f','#54b7e8'][i%3]}"/>`).join('');
 $('#flora').innerHTML=['#e8443f','#f7a1c4','#fff','#ffb02e','#b06ad4','#e8443f'].map((c,i)=>`<use href="#bloom" x="${520+i*17}" y="420" style="color:${c}"/>`).join('');
 $('#tulips').innerHTML=[340,380,430,890,940,985,1040,240,190,120].map((x,i)=>`<use href="#bloom" x="${x}" y="${478+i*13%60}" style="color:${['#ffd34d','#ea4f8b','#fff'][i%3]}"/>`).join('');
-$('#litter').innerHTML=Array.from({length:34},(_,i)=>{const x=60+i*97%1100,y=440+i*53%165;return `<path d="M${x} ${y}q8-10 18 0q-10 8-18 0" fill="${['#d9641f','#b23c17','#e9a52b'][i%3]}"/>`}).join('');
+$('#litter').style.pointerEvents='none';
+$('#litter').innerHTML=Array.from({length:34},(_,i)=>{const x=60+i*97%1100,y=440+i*53%165;return `<path data-x="${x}" data-y="${y}" d="M${x} ${y}q8-10 18 0q-10 8-18 0" fill="${['#d9641f','#b23c17','#e9a52b'][i%3]}"/>`}).join('');
 
 let tufts='';for(let x=436;x<872;x+=11)if(x<528||x>652){const h=15+x*7%9;tufts+=`<path data-x="${x}" d="M${x} 600q-1-${h/2|0}-6-${h-3}M${x} 600v-${h}M${x} 600q2-${h/2|0} 7-${h-4}" stroke="var(--tuft${x%2?'2':''})"/>`}
 $('#grass').innerHTML=tufts;
-let mowing=false;
+let mowing=false,busy=false,snowT,leafT;
 
 /* ---------- Klänge: werden direkt im Browser erzeugt ---------- */
 let ac,out,noiseBuf,loud=true;
@@ -304,6 +342,11 @@ const raw={
  cloth(){hiss(0,.4,.35,1300,.7,'bandpass',.15);[659,784,988].forEach((f,i)=>tone(.5+i*.1,f,.5,.16))},
  fold(){hiss(0,.35,.3,900,.7,'bandpass',.12)},
  bell(){tone(0,784,.9,.3);tone(0,1568,.5,.08);tone(.38,622,1.2,.3);tone(.38,1244,.6,.08)},
+ scrape(){for(let i=0;i<5;i++)hiss(.7+i*.62,.42,.5,1500+i%2*500,.8,'bandpass',.12)},
+ rustle(){for(let i=0;i<9;i++)hiss(.4+i*.34,.3,.4,3600+i%3*900,.7,'bandpass',.08)},
+ chirp(){[0,.16,.32,1.1,1.26,2,2.14,2.28].forEach((a,i)=>tone(.5+a,2700+i%3*350,.09,.16,'sine',3900))},
+ dig(){[.4,1].forEach(a=>hiss(a,.22,.6,1000,.8,'bandpass',.03));[659,784,988].forEach((f,i)=>tone(1.3+i*.09,f,.35,.13))},
+ thud(){[0,.3,.6].forEach(a=>{tone(a+.65,190,.14,.6,'triangle',90);hiss(a+.65,.05,.35,900)})},
  shut(){tone(.35,150,.16,.6,'triangle',70);hiss(.35,.06,.35,700)},
  mow(){const t=ac.currentTime+.02,L=6.8,g=ac.createGain(),f=ac.createBiquadFilter(),p=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain(),n=ac.createBufferSource(),ng=ac.createGain();
   f.type='lowpass';f.frequency.value=750;p.gain.value=.65;lfo.type='square';lfo.frequency.value=23;lg.gain.value=.3;lfo.connect(lg);lg.connect(p.gain);
@@ -314,6 +357,11 @@ const raw={
 };
 const sound={};for(const k in raw)sound[k]=()=>{try{if(audio())raw[k]()}catch{}};
 const say=t=>$('#say').textContent=t;
+const HINT={winter:'Tippt auf Schaufel, Lichterkette, Vogelhäuschen, Schneemann oder Haustür!',spring:'Tippt auf Rasenmäher, Blumentopf, Werkzeugkasten, Tisch oder Haustür!',summer:'Tippt auf Rasenmäher, Gießkanne, Heckenschere, Werkzeugkasten, Tisch oder Haustür!',autumn:'Tippt auf Rechen, Apfelkorb, Heckenschere, Tisch oder Haustür!'};
+const hint=()=>say(HINT[now]);
+const BY=[424,451,478,505,532,559,586];
+$('#cover').innerHTML='<defs>'+BY.map((y,i)=>`<clipPath id="cp${i}"><rect x="430" y="${y-1}" width="230" height="${i===6?40:28}"/></clipPath>`).join('')+'</defs>'+BY.map((y,i)=>`<g class="band0" clip-path="url(#cp${i})"><path d="M444 423H500Q502 479 562 519T642 625H518Q468 560 458 510T444 423Z" fill="#fff"/><path d="M500 424Q502 479 562 519T642 625H616Q582 550 530 516T484 424Z" fill="#d5e2ee"/></g>`).join('');
+$('#bulbs').innerHTML='<path d="M634 366Q660 384 684 366T734 366T780 366M634 392Q660 408 684 392T734 392T780 392" fill="none" stroke="#1d3a2e" stroke-width="2.5"/>'+Array.from({length:14},(_,i)=>{const x=642+i%7*22,y=(i<7?371:397)+i%2*4,c=['#ffd34d','#ff5a52','#6fd0ff'][i%3];return `<g style="--c:${c}"><circle class="halo" cx="${x}" cy="${y}" r="13" fill="${c}"/><circle class="bulb" cx="${x}" cy="${y}" r="5.5"/></g>`}).join('');
 const run=(id,k,o)=>calm?null:$(id).animate(k,o);
 const back=(el,c,ms)=>{clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove(c),ms)};
 const add=(id,t)=>{const b=$('#j-'+id);b.checked=true;update();say(t)};
@@ -327,7 +375,7 @@ const toys={
   for(const p of g.children)setTimeout(()=>p.classList.add('short'),calm?0:Math.max(0,(p.dataset.x-412)/W*D));
   setTimeout(()=>{mowing=false},D/.47);
   setTimeout(()=>{if(mowing)return;g.classList.add('grow');for(const p of g.children)p.classList.remove('short')},12000)},
- hedge(){const g=$('#t-hedge');sound.snip();add('hecke','Schnipp, schnapp! Büsche schneiden steht jetzt auf eurer Liste.');
+ hedge(){const g=$('#twigs');sound.snip();add('hecke','Schnipp, schnapp! Hecke schneiden steht jetzt auf eurer Liste.');
   const o={duration:330,iterations:4};run('#sa',[{transform:'rotate(0)'},{transform:'rotate(-20deg)'},{transform:'rotate(0)'}],o);run('#sb',[{transform:'rotate(0)'},{transform:'rotate(20deg)'},{transform:'rotate(0)'}],o);
   run('#shears',[{transform:'none'},{transform:'translate(-20px,-66px)',offset:.2},{transform:'translate(60px,-66px)',offset:.8},{transform:'none'}],{duration:1600});
   setTimeout(()=>g.classList.add('cut'),500);back(g,'cut',9000)},
@@ -339,27 +387,70 @@ const toys={
   run('#drops',[{opacity:0,transform:'translateY(-14px)'},{opacity:1},{opacity:0,transform:'translateY(14px)'}],{duration:450,iterations:3,delay:450});
   setTimeout(()=>g.classList.add('grown'),900);back(g,'grown',10000)},
  table(){const on=$('#t-table').classList.toggle('laid');sound[on?'cloth':'fold']();if(on)add('tisch','Der Tisch ist gedeckt! Tischdecken auflegen steht jetzt auf eurer Liste.');else say('Die Tischdecke ist wieder im Schrank.')},
+ snow(){if(busy)return;busy=true;add('schnee','Schipp, schipp! Schnee schippen steht jetzt auf eurer Liste.');sound.scrape();
+  const D=4600,bs=[...document.querySelectorAll('.band0')],pt=(x,y,o,a)=>({transform:`translate(${x-372}px,${y-598}px) rotate(${a}deg)`,offset:o});
+  run('#shovel',[pt(372,598,0,0),pt(570,606,.18,12),pt(548,565,.32,-10),pt(520,528,.45,12),pt(492,492,.58,-10),pt(476,450,.72,10),pt(372,598,1,0)],{duration:D});
+  run('#load',[{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.7},{opacity:0,offset:.8},{opacity:0}],{duration:D});
+  bs.forEach((b,i)=>setTimeout(()=>b.classList.add('gone'),calm?0:D*(.16+(6-i)*.09)));
+  setTimeout(()=>{busy=false},D);clearTimeout(snowT);snowT=setTimeout(()=>bs.forEach(b=>b.classList.remove('gone')),16000)},
+ rake(){if(busy)return;busy=true;add('laub','Rasch, raschel! Laub harken steht jetzt auf eurer Liste.');sound.rustle();
+  const ls=[...$('#litter').children];
+  run('#rake',[{transform:'none'},{transform:'translate(150px,-40px) rotate(14deg)',offset:.2},{transform:'translate(90px,0) rotate(-8deg)',offset:.4},{transform:'translate(170px,-20px) rotate(14deg)',offset:.6},{transform:'translate(90px,0) rotate(-8deg)',offset:.8},{transform:'none'}],{duration:3600});
+  ls.forEach((l,i)=>setTimeout(()=>{const row=i<13?0:i<23?1:i<30?2:3,n=[13,10,7,4][row],k=i-[0,13,23,30][row];l.style.transform=`translate(${505+(k-n/2)*11-l.dataset.x}px,${596-row*8-l.dataset.y}px)`},calm?0:400+i*70));
+  setTimeout(()=>{busy=false},3700);clearTimeout(leafT);leafT=setTimeout(()=>ls.forEach(l=>l.style.transform=''),14000)},
+ lights(){const on=$('#t-lights').classList.toggle('lit');if(on){sound.chime();add('lichter','Wie schön das leuchtet! Lichterketten anbringen steht jetzt auf eurer Liste.')}else{sound.untick();say('Die Lichterkette ist aus.')}},
+ bird(){const b=$('#bird');if(b.classList.contains('here'))return;add('voegel','Piep, piep! Vögel füttern steht jetzt auf eurer Liste.');sound.chirp();
+  $('#seed').style.opacity=1;b.classList.add('here');run('#bird',[{transform:'translate(170px,-150px)'},{transform:'translate(60px,-50px)',offset:.6},{transform:'none'}],{duration:1100,easing:'ease-out'});
+  setTimeout(()=>run('#bird',[{transform:'none'},{transform:'translate(-2px,4px)'},{transform:'none'}],{duration:350,iterations:6}),1500);
+  setTimeout(()=>{const a=run('#bird',[{transform:'none'},{transform:'translate(190px,-170px)'}],{duration:900,easing:'ease-in'}),end=()=>{b.classList.remove('here');$('#seed').style.opacity=''};a?a.onfinish=end:end()},8000)},
+ man(){say('Der Schneemann grüßt euch und zieht seinen Hut!');sound.tick();run('#hat',[{transform:'none'},{transform:'translateY(-26px) rotate(-14deg)',offset:.3},{transform:'translateY(-26px) rotate(10deg)',offset:.7},{transform:'none'}],{duration:1300,easing:'ease-in-out'})},
+ plant(){const g=$('#flora');add('pflanzen','Neue Blumen fürs Beet! Blumen pflanzen steht jetzt auf eurer Liste.');sound.dig();
+  run('#trowel',[{transform:'none'},{transform:'translate(-30px,-48px)',offset:.2},{transform:'translate(-26px,-38px)',offset:.35},{transform:'translate(0,-48px)',offset:.5},{transform:'translate(4px,-38px)',offset:.65},{transform:'none'}],{duration:2000});
+  setTimeout(()=>g.classList.add('grown'),1000);back(g,'grown',16000)},
+ apple(){add('aepfel','Plumps! Äpfel pflücken steht jetzt auf eurer Liste.');sound.thud();
+  document.querySelectorAll('.ap').forEach((a,i)=>{if(!calm)a.animate([{transform:'none',easing:'ease-in'},{transform:`translate(${[842,858,874][i]-a.getAttribute('cx')}px,${414-a.getAttribute('cy')}px)`,offset:.35},{transform:`translate(${[842,858,874][i]-a.getAttribute('cx')}px,${414-a.getAttribute('cy')}px)`,opacity:1,offset:.9},{transform:`translate(${[842,858,874][i]-a.getAttribute('cx')}px,${414-a.getAttribute('cy')}px)`,opacity:0}],{duration:1900,delay:i*300})})},
  house(){const on=$('#t-house').classList.toggle('open');sound[on?'bell':'shut']();say(on?'Hallo Oma, hallo Opa! Ich bin schon da.':'Bis bald!');
   if(on)run('#arm',[{transform:'rotate(-25deg)'},{transform:'rotate(20deg)'},{transform:'rotate(-25deg)'}],{duration:500,iterations:7})}
 };
 for(const k in toys){const g=$('#t-'+k);g.addEventListener('click',toys[k]);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toys[k]()}})}
 
-/* ---------- Dienste: [Kürzel, Name, empfohlene Helfer, Bild] ---------- */
+/* ---------- Dienste: [Kürzel, Name, empfohlene Helfer, Bild, passende Jahreszeiten] ---------- */
 const L=(d,c,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,P=(d,c)=>`<path d="${d}" fill="${c}"/>`;
 const JOBS={garten:[
- ['hecke','Büsche und Hecken schneiden',1,P('M4 44V24Q6 14 16 18Q24 8 32 18Q44 14 44 26V44Z','#4a9a48')+L('M18 40L32 12M32 40L18 12','#8a9aa2')+L('M18 40l-3 5M32 40l3 5','#e9702a',5)],
- ['rasen','Rasen mähen',1,L('M14 32L5 10H2','#43525a')+P('M12 36V28Q14 22 20 22H38Q45 24 45 36Z','#e0432f')+P('M22 22V15H35V22Z','#39474e')+'<circle cx="17" cy="38" r="6" fill="#2b363b"/><circle cx="39" cy="38" r="6" fill="#2b363b"/>'+L('M2 46H46','#4a9a48')],
- ['laub','Laub harken',2,L('M38 3L20 28','#a8743f')+L('M20 28L4 32M20 28L8 38M20 28L15 42M20 28L24 42','#5c6b72',3)+P('M28 44Q30 32 44 34Q42 46 28 44Z','#e2762a')+P('M30 30Q32 22 42 22Q40 32 30 30Z','#c2531c')],
- ['giessen','Blumen gießen',1,P('M18 20H38L41 44H15Z','#3d9fc4')+L('M17 36L6 20','#3d9fc4',5)+L('M37 24Q48 22 41 40M20 20Q28 8 36 20','#2a7fa3')+P('M2 18L10 13L12 18L5 23Z','#2a7fa3')],
- ['unkraut','Unkraut jäten',1,L('M24 34V14M24 24Q12 24 12 14M24 20Q36 20 36 8','#4a9a48',5)+P('M4 44Q6 32 24 33Q42 32 44 44Z','#6d4a33')],
- ['schnee','Schnee schippen',2,L('M38 4L22 26','#a8743f')+P('M8 24L26 34L20 46Q6 44 4 34Z','#2f7fb5')+'<circle cx="38" cy="38" r="7" fill="#b9d3e8"/><circle cx="30" cy="43" r="4" fill="#b9d3e8"/><circle cx="42" cy="24" r="4" fill="#b9d3e8"/>']],
+ ['schnee','Schnee schippen',2,L('M38 4L22 26','#a8743f')+P('M8 24L26 34L20 46Q6 44 4 34Z','#2f7fb5')+'<circle cx="38" cy="38" r="7" fill="#b9d3e8"/><circle cx="30" cy="43" r="4" fill="#b9d3e8"/><circle cx="42" cy="24" r="4" fill="#b9d3e8"/>','winter'],
+ ['streuen','Wege streuen',1,P('M8 18H28L31 45H5Z','#d3582f')+L('M8 18Q18 2 28 18','#8a9aa2',3)+P('M9 18H27V23H9Z','#e9d9b8')+'<g fill="#a8743f"><circle cx="37" cy="26" r="2.5"/><circle cx="43" cy="33" r="2.5"/><circle cx="36" cy="37" r="2.5"/><circle cx="43" cy="43" r="2.5"/></g>','winter'],
+ ['voegel','Vögel füttern',1,P('M21 30H27V46H21Z','#7a5232')+P('M9 26H39V31H9Z','#a8743f')+P('M13 14H35V26H13Z','#e9d9b8')+P('M4 17L24 3L44 17Z','#b9432f')+P('M18 26Q18 18 25 18Q31 18 31 23L36 22L30 26Z','#e2602a'),'winter'],
+ ['lichter','Lichterketten anbringen und abnehmen',1,L('M3 12Q13 30 24 18T45 16','#2b4a3c',3)+P('M8 22L14 24L9 34Q3 30 8 22Z','#e8443f')+P('M20 22H27L27 33Q19 34 20 22Z','#f0b81f')+P('M35 19L41 17Q46 27 39 31Z','#3f9ed0'),'winter'],
+ ['holz','Kaminholz holen und stapeln',2,'<g fill="#dcae70" stroke="#7a5232" stroke-width="3"><circle cx="12" cy="37" r="8"/><circle cx="28" cy="37" r="8"/><circle cx="20" cy="23" r="8"/><circle cx="36" cy="23" r="8"/></g>'+L('M12 37h.1M28 37h.1M20 23h.1M36 23h.1','#7a5232',4),'winter'],
+ ['auto','Auto von Eis und Schnee befreien',1,P('M3 38V27L11 24L16 13H35L41 24L45 27V38Z','#2f7fb5')+P('M15 24L19 16H33L37 24Z','#d9eefb')+L('M22 23L28 17M28 23L33 18','#fff',2.5)+'<circle cx="14" cy="38" r="6" fill="#2b363b"/><circle cx="35" cy="38" r="6" fill="#2b363b"/>','winter'],
+ ['rasen','Rasen mähen',1,L('M14 32L5 10H2','#43525a')+P('M12 36V28Q14 22 20 22H38Q45 24 45 36Z','#e0432f')+P('M22 22V15H35V22Z','#39474e')+'<circle cx="17" cy="38" r="6" fill="#2b363b"/><circle cx="39" cy="38" r="6" fill="#2b363b"/>'+L('M2 46H46','#4a9a48'),'spring summer'],
+ ['pflanzen','Blumen pflanzen',1,P('M12 28H36L32 45H16Z','#c8683a')+P('M10 25H38V31H10Z','#d97a49')+L('M24 25V14','#4a9a48')+'<g fill="#ea4f8b"><circle cx="18" cy="11" r="5"/><circle cx="30" cy="11" r="5"/><circle cx="24" cy="6" r="5"/><circle cx="24" cy="16" r="5"/></g><circle cx="24" cy="11" r="4" fill="#ffd34d"/>','spring'],
+ ['beete','Beete umgraben',2,P('M3 45Q8 31 24 34T45 45Z','#6d4a33')+L('M33 4L24 26','#a8743f')+P('M17 23L30 28L25 41Q17 38 17 23Z','#8a9aa2')+L('M28 3L38 7','#43525a'),'spring'],
+ ['giessen','Blumen gießen',1,P('M18 20H38L41 44H15Z','#3d9fc4')+L('M17 36L6 20','#3d9fc4',5)+L('M37 24Q48 22 41 40M20 20Q28 8 36 20','#2a7fa3')+P('M2 18L10 13L12 18L5 23Z','#2a7fa3'),'summer'],
+ ['laub','Laub harken',2,L('M38 3L20 28','#a8743f')+L('M20 28L4 32M20 28L8 38M20 28L15 42M20 28L24 42','#5c6b72',3)+P('M28 44Q30 32 44 34Q42 46 28 44Z','#e2762a')+P('M30 30Q32 22 42 22Q40 32 30 30Z','#c2531c'),'autumn'],
+ ['aepfel','Äpfel pflücken',2,P('M24 16Q12 8 7 20T16 44Q21 46 24 43Q27 46 32 44Q45 34 41 20T24 16Z','#d9322b')+L('M24 16Q23 8 27 4','#7a5232')+P('M27 10Q34 2 41 7Q35 14 27 10Z','#4a9a48'),'autumn'],
+ ['hecke','Büsche und Hecken schneiden',1,P('M4 44V24Q6 14 16 18Q24 8 32 18Q44 14 44 26V44Z','#4a9a48')+L('M18 40L32 12M32 40L18 12','#8a9aa2')+L('M18 40l-3 5M32 40l3 5','#e9702a',5),'summer autumn'],
+ ['unkraut','Unkraut jäten',1,L('M24 34V14M24 24Q12 24 12 14M24 20Q36 20 36 8','#4a9a48',5)+P('M4 44Q6 32 24 33Q42 32 44 44Z','#6d4a33'),'spring summer'],
+ ['ernten','Obst und Gemüse ernten',1,'<g fill="#d9322b"><circle cx="15" cy="22" r="7"/><circle cx="33" cy="22" r="7"/></g>'+P('M21 26L24 5L28 26Z','#ee8a2b')+L('M24 6L20 1M24 6L28 1','#4a9a48',3)+P('M4 25H44L39 45H9Z','#c08a4c')+L('M7 32H41M9 39H39','#8a5a30',2.5),'summer'],
+ ['grill','Grill aufbauen und putzen',1,L('M14 30L8 46M34 30L40 46M24 32V44','#59676e')+P('M5 20H43Q42 35 24 35T5 20Z','#39474e')+L('M4 19H44','#8a9aa2')+L('M12 13H24M28 13H37','#b5533f',6),'summer'],
+ ['raus','Gartenmöbel herausholen',2,L('M10 4V24L13 45M10 24H32L34 45M32 24V14H14','#7a5232')+P('M10 21H34V28H10Z','#a8743f')+L('M10 8H10','#7a5232'),'spring'],
+ ['fahrrad','Fahrräder frühlingsfit machen',1,L('M11 34L19 18H33L37 34M19 18L25 34H11M25 34L33 18L31 10H37M15 14H22','#d3322f',3)+'<g fill="none" stroke="#2b363b" stroke-width="3"><circle cx="11" cy="34" r="8.5"/><circle cx="37" cy="34" r="8.5"/></g>','spring'],
+ ['zwiebeln','Blumenzwiebeln setzen',1,P('M24 10Q22 18 13 24Q6 36 18 42H30Q42 36 35 24Q26 18 24 10Z','#c98a4b')+L('M24 14V40M19 24Q14 34 20 41M29 24Q34 34 28 41','#94602c',2.5)+L('M24 12V3','#4a9a48')+L('M20 43V46M24 43V47M28 43V46','#e9d9b8',2),'autumn'],
+ ['rein','Gartenmöbel winterfest verstauen',2,L('M10 4V24L13 45M10 24H32L34 45M32 24V14H14','#7a5232')+P('M10 21H34V28H10Z','#a8743f')+L('M10 8H10','#7a5232'),'autumn'],
+ ['rinne','Regenrinne sauber machen',2,P('M2 20L24 3L46 20Z','#b9432f')+P('M2 20H46V26Q46 29 42 29H6Q2 29 2 26Z','#8a9aa2')+P('M34 29H41V46H34Z','#8a9aa2')+P('M10 20Q12 12 20 14Q19 21 10 20Z','#e2762a')+P('M22 20Q25 13 32 15Q30 22 22 20Z','#d9a441'),'autumn']],
 haus:[
- ['tisch','Tischdecken auflegen',1,L('M10 24V45M38 24V45','#7a5232')+P('M4 14H44V32Q39 37 34 32T24 32T14 32T4 32Z','#d64550')+L('M4 21H44M14 14V31M24 14V31M34 14V31','#fff',2.5)],
- ['reparieren','Sachen reparieren',1,L('M12 42L30 18','#a8743f',6)+P('M20 10L30 4L44 16L38 24Z','#59676e')+L('M34 34V44','#8a9aa2',4)+L('M30 33H38','#8a9aa2',4)],
- ['fenster','Fenster putzen',1,P('M6 4H42V44H6Z','#a9dcf2')+L('M6 4H42V44H6ZM24 4V44M6 24H42','#7a5232')+L('M29 18L36 10M11 38L18 30','#fff',3)],
- ['tragen','Schwere Sachen tragen',2,P('M6 16H42V44H6Z','#c99655')+P('M6 16L12 6H36L42 16Z','#a8743f')+P('M20 6H28V26H20Z','#f0dcae')],
- ['lampe','Lampen und Glühbirnen wechseln',1,'<circle cx="24" cy="19" r="15" fill="#ffd34d"/>'+P('M17 32H31V42Q24 47 17 42Z','#8a9aa2')+L('M19 20L24 25L29 20M24 25V32','#a8741a',3)],
- ['technik','Bei Handy und Computer helfen',1,P('M4 8H36V32H4Z','#39474e')+P('M8 12H32V28H8Z','#8fd6f5')+P('M14 32H26L28 38H12Z','#8a9aa2')+'<rect x="29" y="18" width="16" height="27" rx="3" fill="#b8232f"/><rect x="32" y="22" width="10" height="17" fill="#fff"/>']]};
+ ['tisch','Tischdecken auflegen',1,L('M10 24V45M38 24V45','#7a5232')+P('M4 14H44V32Q39 37 34 32T24 32T14 32T4 32Z','#d64550')+L('M4 21H44M14 14V31M24 14V31M34 14V31','#fff',2.5),'winter spring summer autumn'],
+ ['reparieren','Sachen reparieren',1,L('M12 42L30 18','#a8743f',6)+P('M20 10L30 4L44 16L38 24Z','#59676e')+L('M34 34V44','#8a9aa2',4)+L('M30 33H38','#8a9aa2',4),'winter spring summer autumn'],
+ ['baum','Weihnachtsbaum auf- und abbauen',2,P('M21 38H27V46H21Z','#7a5232')+P('M24 4L35 18H30L40 30H34L43 40H5L14 30H8L18 18H13Z','#2f7d4b')+'<g><circle cx="22" cy="18" r="3" fill="#ffd34d"/><circle cx="29" cy="27" r="3" fill="#e8443f"/><circle cx="17" cy="34" r="3" fill="#e8443f"/><circle cx="33" cy="36" r="3" fill="#ffd34d"/></g>','winter'],
+ ['backen','Beim Backen helfen',1,P('M24 3L30 17L45 18L34 28L38 44L24 35L10 44L14 28L3 18L18 17Z','#d99a4e')+L('M24 13V13M17 22V22M31 22V22M24 28V28M17 34V34M31 34V34','#fff',4),'winter'],
+ ['putz','Beim Frühjahrsputz helfen',2,L('M34 3L24 24','#a8743f')+P('M16 23L31 29L26 45Q12 45 7 36Z','#f0b81f')+L('M16 34L13 41M22 35L19 43','#c98a12',2.5)+'<circle cx="39" cy="32" r="5" fill="#a9dcf2"/><circle cx="36" cy="42" r="3" fill="#a9dcf2"/>','spring'],
+ ['fenster','Fenster putzen',1,P('M6 4H42V44H6Z','#a9dcf2')+L('M6 4H42V44H6ZM24 4V44M6 24H42','#7a5232')+L('M29 18L36 10M11 38L18 30','#fff',3),'spring'],
+ ['ventilator','Ventilator aufstellen',1,L('M24 34V44M14 45H34','#59676e',5)+'<circle cx="24" cy="20" r="17" fill="#d9eefb" stroke="#59676e" stroke-width="3"/>'+P('M24 20Q14 16 18 7Q28 8 24 20ZM24 20Q33 13 39 21Q33 29 24 20ZM24 20Q25 31 15 32Q12 23 24 20Z','#2f7fb5'),'summer'],
+ ['gitter','Fliegengitter anbringen',1,P('M6 4H42V44H6Z','#eef4f5')+L('M12 5V43M18 5V43M24 5V43M30 5V43M36 5V43M7 11H41M7 18H41M7 25H41M7 32H41M7 38H41','#9fb0b7',1.5)+L('M6 4H42V44H6Z','#7a5232')+P('M24 24Q14 14 14 24T24 27T34 24T24 24Z','#43525a'),'summer'],
+ ['lampe','Lampen und Glühbirnen wechseln',1,'<circle cx="24" cy="19" r="15" fill="#ffd34d"/>'+P('M17 32H31V42Q24 47 17 42Z','#8a9aa2')+L('M19 20L24 25L29 20M24 25V32','#a8741a',3),'autumn'],
+ ['heizung','Heizkörper entlüften',1,'<g fill="#fff" stroke="#8a9aa2" stroke-width="3"><rect x="5" y="14" width="9" height="28" rx="4"/><rect x="15" y="14" width="9" height="28" rx="4"/><rect x="25" y="14" width="9" height="28" rx="4"/><rect x="35" y="14" width="9" height="28" rx="4"/></g>'+L('M14 9Q11 6 14 2M25 9Q22 6 25 2M36 9Q33 6 36 2','#e2762a',3),'autumn'],
+ ['tragen','Schwere Sachen tragen',2,P('M6 16H42V44H6Z','#c99655')+P('M6 16L12 6H36L42 16Z','#a8743f')+P('M20 6H28V26H20Z','#f0dcae'),'winter spring summer autumn'],
+ ['technik','Bei Handy und Computer helfen',1,P('M4 8H36V32H4Z','#39474e')+P('M8 12H32V28H8Z','#8fd6f5')+P('M14 32H26L28 38H12Z','#8a9aa2')+'<rect x="29" y="18" width="16" height="27" rx="3" fill="#b8232f"/><rect x="32" y="22" width="10" height="17" fill="#fff"/>','winter spring summer autumn']]};
 const ALL=[...JOBS.garten,...JOBS.haus];
 for(const g in JOBS)$('#'+g).innerHTML=JOBS[g].map(([id,n,,s])=>`<label class="job"><input type="checkbox" id="j-${id}"><svg viewBox="0 0 48 48" aria-hidden="true">${s}</svg><span>${n}</span></label>`).join('');
 const man=(x,c)=>`<g transform="translate(${x})"><circle cx="16" cy="12" r="10" fill="#f3c7a2"/><path d="M6 11Q6 0 16 0T26 11Q18 5 6 11Z" fill="#6a4326"/><path d="M3 56V38Q3 25 16 25T29 38V56Z" fill="${c}"/><path d="M10 56V42H22V56Z" fill="#fff" opacity=".35"/></g>`;
@@ -369,7 +460,7 @@ $('#team').innerHTML=[1,2,3,4].map(n=>`<label><input type="radio" name="team" id
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const plus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
 const toSun=()=>(7-new Date().getDay())%7;
-const Q=[['Diese Woche',()=>[0,toSun()]],['Nächste Woche',()=>[toSun()+1,toSun()+7]],['In den nächsten 4 Wochen',()=>[0,28]],['Egal wann',null]];
+const Q=[['Diese Woche',()=>[0,toSun()]],['Nächste Woche',()=>[toSun()+1,toSun()+7]],['In den nächsten 4 Wochen',()=>[0,28]],['',()=>{let a=0;while(seasonOf(plus(a))!==now)a++;let b=a;while(seasonOf(plus(b+1))===now)b++;return [a,b]}],['Egal wann',null]];
 let any=false,quick=-1;
 $('#quick').innerHTML=Q.map((q,i)=>`<button type="button" class="chip" data-i="${i}">${q[0]}</button>`).join('');
 $('#quick').onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;quick=+i;const r=Q[i][1];any=!r;
@@ -382,7 +473,13 @@ function timeError(){const a=$('#von').value,b=$('#bis').value;
  return b<a?'Das Ende liegt vor dem Anfang. Bitte prüft die beiden Tage.':''}
 
 /* ---------- Nachricht ---------- */
-const chosen=()=>ALL.filter(j=>$('#j-'+j[0]).checked);
+const chosen=()=>ALL.filter(j=>j[4].includes(now)&&$('#j-'+j[0]).checked);
+/* Nur Dienste zeigen, die zur Jahreszeit passen */
+fit=()=>{for(const j of ALL){const c=$('#j-'+j[0]),ok=j[4].includes(now);c.closest('label').hidden=!ok;if(!ok)c.checked=false}
+ const n=S[now][0];$('#h-g').textContent=`Draußen im ${n}`;$('#h-h').textContent=`Drinnen im ${n}`;
+ const other=now!==seasonOf(new Date());[...$('#quick').children].forEach((b,i)=>{if(i<3)b.hidden=other;if(i===3)b.textContent=other?`Im nächsten ${n}`:`Irgendwann im ${n}`});
+ if(quick>=0){quick=-1;any=false;$('#von').value=$('#bis').value=''}
+ update()};
 function text(){const js=chosen(),n=+$('[name=team]:checked').value,a=$('#von').value,b=$('#bis').value,t=$('#note').value.trim();
  const when=any?'Egal wann':a&&b?(a===b?nice(a):nice(a)+' bis '+nice(b)):'(noch auswählen)';
  return `Hallo Justus!\nWir möchten unseren Gutschein einlösen.\n\nDas wünschen wir uns:\n${js.length?js.map(j=>'• '+j[1]).join('\n'):t?'• Siehe Nachricht':'(noch auswählen)'}\n\nHelfer: ${n===1?'Nur Justus':n}\nZeitraum: ${when}${t?'\n\nNachricht: '+t:''}\n\nLiebe Grüße\nOma und Opa`}
@@ -404,8 +501,8 @@ try{history.scrollRestoration='manual'}catch{}
 const clear=()=>{$('#form').reset();any=false;quick=-1;tried=false;update()};
 addEventListener('pageshow',e=>{if(!e.persisted){clear();setTimeout(clear,0)}});
 $('#form').addEventListener('submit',e=>e.preventDefault());
-$('#go').addEventListener('click',e=>{tried=true;update();const bad=check();if(bad){e.preventDefault();$(bad).scrollIntoView({block:'start'});$(bad==='#f-jobs'?'#j-hecke':'#quick button').focus({preventScroll:true})}});
-update();
+$('#go').addEventListener('click',e=>{tried=true;update();const bad=check();if(bad){e.preventDefault();$(bad).scrollIntoView({block:'start'});$(bad==='#f-jobs'?'.job:not([hidden]) input':'#quick button:not([hidden])').focus({preventScroll:true})}});
+fit();hint();
 }
 </script>
 </body>
