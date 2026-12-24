@@ -25,7 +25,9 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:19px/1.5 Atkinson,Verdana,sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2{font-family:Young,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 button,input,textarea{font:inherit;color:inherit}
-button,label,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+*{-webkit-tap-highlight-color:transparent}
+button,label,a,.tool{touch-action:manipulation}
+.scene,.scene *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :focus-visible{outline:4px solid var(--accent);outline-offset:3px}
 
 /* Bild */
@@ -40,7 +42,7 @@ header{position:relative;overflow:hidden;background:linear-gradient(var(--sky1),
 .scene{--h:min(84vw,560px);position:relative;height:var(--h);margin-top:clamp(-30px,-2vw,-10px)}
 .scene>svg{position:absolute;top:0;left:50%;height:100%;width:calc(var(--h)*2.3077);transform:translateX(-50%);overflow:visible}
 .tool{cursor:pointer}
-.tool:focus{outline:none}.tool:focus-visible .hit{stroke:var(--accent);stroke-width:5}
+.tool,.tool *{outline:none!important}.tool:focus-visible .hit{stroke:var(--accent);stroke-width:5}
 @media(hover:hover){.tool:hover .art{transform:translateY(-4px)}}
 .art{transition:transform .2s}
 .box{transform-box:fill-box}
